@@ -1,7 +1,10 @@
 from textnode import TextNode, TextType
 
+
 def main():
-    dummyNode = TextNode("This is some anchor text", TextType.LINK, "https://www.boot.dev")
+    dummyNode = TextNode(
+        "This is some anchor text", TextType.LINK, "https://www.boot.dev"
+    )
     print(dummyNode)
 
 

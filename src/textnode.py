@@ -50,4 +50,4 @@ def text_node_to_html_node(text_node: TextNode) -> LeafNode:
                 raise ValueError("Invalid image: URL is required")
             return LeafNode("img", "", {"src": text_node.url, "alt": text_node.text})
         case _:
-            raise Exception("invalid TextNode: TextType doesn't exist")
+            raise ValueError("invalid TextNode: TextType doesn't exist")
