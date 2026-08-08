@@ -1,4 +1,4 @@
-from src.constants import BlockType
+from constants import BlockType
 
 
 def markdown_to_blocks(markdown: str) -> list[str]:

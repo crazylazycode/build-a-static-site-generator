@@ -1,7 +1,7 @@
 import re
 
 from constants import EXTRACT_IMAGE_PATTERN, EXTRACT_LINKS_PATTERN
-from src.textnode import TextNode, TextType
+from textnode import TextNode, TextType
 
 
 def split_nodes_delimiter(

@@ -1,9 +1,9 @@
-from src.block_markdown import block_to_block_type, markdown_to_blocks
-from src.constants import BlockType
-from src.htmlnode import HtmlNode
-from src.inline_markdown import text_to_textnode
-from src.parentnode import ParentNode
-from src.textnode import TextNode, TextType, text_node_to_html_node
+from block_markdown import block_to_block_type, markdown_to_blocks
+from constants import BlockType
+from htmlnode import HtmlNode
+from inline_markdown import text_to_textnode
+from parentnode import ParentNode
+from textnode import TextNode, TextType, text_node_to_html_node
 
 
 def text_to_children(text: str) -> list[HtmlNode]:

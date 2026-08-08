@@ -1,11 +1,24 @@
-from textnode import TextNode, TextType
+import os
+import shutil
+
+from copystatic import copy_files_recursive
+from gencontent import generate_pages_reursive
+
+dir_path_public = "./public"
+dir_path_static = "./static"
+dir_path_content = "./content"
+template_path = "./template.html"
 
 
 def main():
-    dummyNode = TextNode(
-        "This is some anchor text", TextType.LINK, "https://www.boot.dev"
-    )
-    print(dummyNode)
+    print(f"Deleting {dir_path_public} directory...")
+    if os.path.exists(dir_path_public):
+        shutil.rmtree(dir_path_public)
+
+    print(f"Copying {dir_path_static} files to {dir_path_public} directory...")
+    copy_files_recursive(dir_path_static, dir_path_public)
+    print("Generating page...")
+    generate_pages_reursive(dir_path_content, template_path, dir_path_public)
 
 
 if __name__ == "__main__":

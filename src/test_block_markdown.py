@@ -1,7 +1,7 @@
 import unittest
 
-from src.block_markdown import block_to_block_type, markdown_to_blocks
-from src.constants import BlockType
+from block_markdown import block_to_block_type, markdown_to_blocks
+from constants import BlockType
 
 
 class TestMarkdownToHTML(unittest.TestCase):
@@ -86,7 +86,9 @@ This is the same paragraph on a new line
 
     def test_invalid_ordered_list_block(self):
         invalid_ordered_block = "1. First\n2.Second\n3. Third"
-        self.assertEqual(block_to_block_type(invalid_ordered_block), BlockType.PARAGRAPH)
+        self.assertEqual(
+            block_to_block_type(invalid_ordered_block), BlockType.PARAGRAPH
+        )
 
     def test_paragraph_block(self):
         text = "Just a standard paragraph with no special markdown symbols."
