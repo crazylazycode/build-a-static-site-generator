@@ -18,7 +18,12 @@ def extract_title(md: str) -> str:
     raise ValueError("no title found")
 
 
-def generate_page(from_path: str, template_path: str, dest_path: str):
+def generate_page(
+    from_path: str,
+    template_path: str,
+    dest_path: str,
+    basepath: str = "/",
+):
     print(f"Generating page from {from_path} to {dest_path} using {template_path}")
     markdown_content = get_file_content(from_path)
     template_content = get_file_content(template_path)
@@ -28,6 +33,8 @@ def generate_page(from_path: str, template_path: str, dest_path: str):
 
     template_content = template_content.replace("{{ Title }}", title)
     template_content = template_content.replace("{{ Content }}", html_content)
+    template_content = template_content.replace('href="/', f'href="{basepath}')
+    template_content = template_content.replace('src="/', f'src="{basepath}')
 
     dest_dir_path = os.path.dirname(dest_path)
     if dest_dir_path != "":
@@ -36,7 +43,12 @@ def generate_page(from_path: str, template_path: str, dest_path: str):
         file.write(template_content)
 
 
-def generate_pages_reursive(dir_path_content, template_path, dest_dir_path):
+def generate_pages_reursive(
+    dir_path_content: str,
+    template_path: str,
+    dest_dir_path: str,
+    basepath: str = "/",
+):
     for filename in os.listdir(dir_path_content):
         from_path = os.path.join(dir_path_content, filename)
         to_path = os.path.join(dest_dir_path, filename)
@@ -44,6 +56,6 @@ def generate_pages_reursive(dir_path_content, template_path, dest_dir_path):
         if os.path.isfile(from_path) and filename.endswith(".md"):
             html_filename = filename[:-3] + ".html"
             dest_file_pathh = os.path.join(dest_dir_path, html_filename)
-            generate_page(from_path, template_path, dest_file_pathh)
+            generate_page(from_path, template_path, dest_file_pathh, basepath)
         else:
-            generate_pages_reursive(from_path, template_path, to_path)
+            generate_pages_reursive(from_path, template_path, to_path, basepath)
